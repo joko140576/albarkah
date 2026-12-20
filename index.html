@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Masjid</title>
-<meta name="claude:search" content="Layar TV masjid berbahasa Indonesia untuk dipasang di ruang jamaah. Menampilkan jam dan jadwal sholat lima waktu yang dihitung langsung untuk Jatiasih, Bekasi, penghitung mundur ke sholat berikutnya, layar adzan dan iqamah, serta carousel yang berganti tema: pengumuman, jadwal kajian, laporan keuangan, video, ayat dan hadits, petugas Jumat. Mirip papan jadwal sholat digital masjid.">
+<meta name="claude:search" content="Layar TV masjid berbahasa Indonesia untuk dipasang di ruang jamaah. Menampilkan jam dan jadwal sholat lima waktu yang dihitung langsung untuk Jatiasih, Bekasi, penghitung mundur ke sholat berikutnya, layar adzan dan iqamah, serta carousel yang berganti tema: pengumuman, gambar poster, jadwal kajian, laporan keuangan, video, ayat dan hadits, petugas Jumat. Mirip papan jadwal sholat digital masjid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Marcellus&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -66,6 +66,12 @@ header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;paddin
 .card .tag{align-self:flex-start;font-size:.95rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--accent);padding:.15rem .7rem;border-radius:2rem}
 .card h3{font-size:1.7rem;font-weight:700;line-height:1.2;color:var(--accent)}
 .card p{font-size:1.35rem;line-height:1.4;color:var(--fg)}
+/* gambar */
+.slide.gambar{padding:.5rem 1.6rem 2.1rem}
+.gstage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem}
+.gstage img{max-width:100%;min-height:0;flex:1;object-fit:contain;border-radius:1rem;border:.1rem solid var(--line)}
+.gstage p{font-size:1.3rem;color:var(--muted);text-align:center}
+.gstage .gerr{flex:1;display:grid;place-items:center;text-align:center;font-size:1.6rem;color:var(--muted)}
 /* kajian */
 .tbl{flex:1;display:grid;grid-auto-rows:1fr;gap:.45rem;min-height:0}
 .tr{display:grid;grid-template-columns:9rem 11.5rem 1fr 22rem;align-items:center;gap:1rem;padding:0 1.4rem;border-radius:.8rem;background:var(--card);border:.1rem solid transparent;font-size:1.4rem}
@@ -217,15 +223,21 @@ const CONFIG = {
   detikPerSlide: 14,        // lama tiap slide (bisa diubah per slide lewat "durasi")
 
   slides: [
-   
+
+    // Slide gambar landscape bertema pengumuman.
+    // src: tempel link berbagi Google Drive apa adanya (akses file harus "Siapa saja yang memiliki link"),
+    //      atau nama file di folder yang sama dengan file ini, alamat https://..., atau data URI base64.
+    // Ukuran ideal sekitar 2700 x 1000 px (kotak tengah sangat lebar); gambar 16:9 tetap tampil utuh.
+    // keterangan: teks kecil di bawah gambar (boleh dihapus).
+    { tipe: "gambar", tema: "emerald", judul: "Pengajian Rutin", durasi: 20, 
+      src: "https://drive.google.com/file/d/1_7czJmZnfEaAcE0GycHKUuw7zvkYHqi4/view?usp=sharing", keterangan: "Pengajian Rutin Al-Barkah" },
+
     { tipe: "video", tema: "night", judul: "Video UU PDP", durasi: 100,
       // jenis: "youtube" (isi id) atau "mp4" (isi url file). Kosongkan untuk tampilan ornamen.
       // Tanpa internet/untuk video lokal: tekan tombol V di keyboard dan pilih file video.
-      sumber: { jenis: "youtube", id: "W3SKHU8r87Q", url: "https://www.youtube.com/watch?v=W3SKHU8r87Q" } }, 
+      sumber: { jenis: "youtube", id: "W3SKHU8r87Q", url: "https://www.youtube.com/watch?v=W3SKHU8r87Q" } },
     { tipe: "video", tema: "night", judul: "Video Tindak Pidana pencucian uang", durasi: 163,
-      // jenis: "youtube" (isi id) atau "mp4" (isi url file). Kosongkan untuk tampilan ornamen.
-      // Tanpa internet/untuk video lokal: tekan tombol V di keyboard dan pilih file video.
-      sumber: { jenis: "youtube", id: "kWC1qaoeeUU", url: "https://www.youtube.com/watch?v=kWC1qaoeeUU" } }, 
+      sumber: { jenis: "youtube", id: "kWC1qaoeeUU", url: "https://www.youtube.com/watch?v=kWC1qaoeeUU" } },
     { tipe: "ayat", tema: "plum", judul: "Ayat dan Hadits", durasi: 14, daftar: [
       { ar: "وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", id: "Dan laksanakanlah sholat, tunaikanlah zakat, dan rukuklah beserta orang-orang yang rukuk.", sumber: "QS. Al-Baqarah: 43" },
       { ar: "مَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ", id: "Barangsiapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya jalan menuju surga.", sumber: "HR. Muslim" },
@@ -233,7 +245,7 @@ const CONFIG = {
       { ar: "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ", id: "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.", sumber: "QS. Ar-Ra'd: 28" },
       { ar: "الطُّهُورُ شَطْرُ الْإِيمَانِ", id: "Kesucian adalah separuh dari iman.", sumber: "HR. Muslim" }
     ]}
-    
+
   ],
 
   ticker: [
@@ -242,7 +254,7 @@ const CONFIG = {
     "Infaq dan sedekah dapat disalurkan melalui kotak Masjid  ",
     "Jagalah kebersihan masjid, lepas alas kaki pada tempatnya."
 
-  ]    
+  ]
 };
 
 /* =====================================================================
@@ -422,9 +434,18 @@ const ICON_STAR = `<svg viewBox="0 0 100 100"><g fill="none" stroke="#e3b95a" st
 
 function head(s, meta) { return `<div class="hd"><i></i><div><small>${meta.eyebrow}</small><h2>${s.judul}</h2></div>${meta.right ? `<div class="meta">${meta.right}</div>` : ""}</div>`; }
 
+// Ubah link berbagi Google Drive menjadi alamat gambar langsung; link biasa/nama file dibiarkan.
+const imgUrl = u => {
+  const m = String(u).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]{20,})/);
+  return m ? "https://lh3.googleusercontent.com/d/" + m[1] : u;
+};
+
 const BUILD = {
   pengumuman(s) {
     return head(s, { eyebrow: "Informasi jamaah" }) + `<div class="grid2">${s.item.map(i => `<div class="card"><span class="tag">${i.tag}</span><h3>${i.judul}</h3><p>${i.teks}</p></div>`).join("")}</div>`;
+  },
+  gambar(s) {
+    return `<div class="gstage"><img src="${imgUrl(s.src)}" alt="${s.judul}" onerror="this.outerHTML='<div class=&quot;gerr&quot;>Gambar tidak ditemukan: ${s.src}</div>'">${s.keterangan ? `<p>${s.keterangan}</p>` : ""}</div>`;
   },
   kajian(s) {
     const dow = wib().dow, dn = ["Ahad","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
@@ -470,7 +491,7 @@ function mountSlides() {
   slidesEl.innerHTML = "";
   slides.forEach((s, i) => {
     const el = document.createElement("section");
-    el.className = "slide" + (s.tipe === "video" ? " video" : ""); el.dataset.theme = s.tema; el.dataset.i = i;
+    el.className = "slide " + s.tipe; el.dataset.theme = s.tema; el.dataset.i = i;
     el.innerHTML = BUILD[s.tipe](s);
     slidesEl.appendChild(el);
   });
